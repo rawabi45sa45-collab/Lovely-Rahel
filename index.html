@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Jojo’s 2027</title>
+<title>Rahel’s 2027</title>
 <meta name="claude:search" content="A calm 2027 life planner with Today, Calendar and Someday pages. Tick off to-dos and habits to grow a small plant, note your mood, and keep a list of things to try. Soft sage colors.">
 <link href="https://fonts.googleapis.com/css2?family=Gloock&family=Figtree:wght@400;600&display=swap" rel="stylesheet">
 <style>
@@ -42,14 +42,14 @@ nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:2;padding:8px;justi
 nav button{border:0;background:transparent}
 #stats{font-weight:600;color:var(--ink)}
 @media(min-width:800px){main{max-width:960px;display:grid;grid-template-columns:180px 1fr;column-gap:16px;align-items:start}.hero{grid-column:2;grid-row:1}#page{grid-column:2}nav{grid-column:1;grid-row:1/span 2;flex-direction:column;align-self:start;min-height:360px;justify-content:start}nav button{text-align:left}}
-:root,:root:not([data-theme=light]),:root[data-theme=light],:root[data-theme=dark]{--bg:#f6e6ee;--card:rgba(255,253,250,.84);--ink:#3b3560;--soft:#655d83;--sage:#8d4f7c;--on:#fff;--line:rgba(120,90,150,.2);color-scheme:light}
-body{background:linear-gradient(#cfc6ea,#f6e6ee 45%,#e3efd9) fixed}
+:root,:root:not([data-theme=light]),:root[data-theme=light],:root[data-theme=dark]{--bg:#f7c5d1;--card:rgba(255,249,240,.84);--ink:#4a2440;--soft:#75465f;--sage:#a8356a;--on:#fff;--line:rgba(150,60,110,.2);color-scheme:light}
+body{background:linear-gradient(#f3a9c0,#f9d0d6 55%,#f7dcc4) fixed}
 </style>
 </head>
 <body>
 <main>
 <div class="hero"><div><h1 id="hi"></h1><p id="date"></p><p><input class="word" id="word" aria-label="Word of the year" placeholder="Type your word for 2027"></p><p id="count"></p><p id="stats"></p></div>
-<svg viewBox="0 0 360 190" id="plant" role="img" aria-label="A black cat that walks up a flowery hill as you finish tasks"></svg></div>
+<svg viewBox="0 0 360 190" id="plant" role="img" aria-label="A village whose windows light up as the sun rises with each finished task"></svg></div>
 <nav id="nav"></nav>
 <div id="page"></div>
 </main>
@@ -87,10 +87,9 @@ function plant(){
   const n=todos+habits,total=d.todos.length+d.habits.length,g=total?n/total:0;
   const cloud=(x,y,k)=>`<g transform="translate(${x} ${y}) scale(${k})" fill="var(--cloud)"><circle cx="0" cy="0" r="12"/><circle cx="16" cy="-7" r="16"/><circle cx="33" cy="0" r="12"/><rect width="33" height="12"/></g>`;
   $('plant').innerHTML=`<defs><linearGradient id="sk" x1="0" y1="0" x2="0" y2="1"><stop stop-color="var(--sky1)"/><stop offset="1" stop-color="var(--sky2)"/></linearGradient></defs><rect width="360" height="190" fill="url(#sk)"/>`+Array.from({length:45},(_,i)=>`<circle cx="${(i*83)%360}" cy="${(i*47)%180}" r="${i%7?0.8:1.8}" fill="#fff3cf"/>`).join('')+`<g transform="translate(285 55) rotate(-22)" fill="none"><ellipse rx="55" ry="26" fill="#6a5bd0" opacity=".3"/><ellipse rx="38" ry="16" stroke="#c59be8" stroke-width="3" stroke-dasharray="30 8"/><ellipse rx="22" ry="9" stroke="#f3b6cf" stroke-width="3"/><circle r="6" fill="#ffe3a3"/></g><circle cx="48" cy="58" r="30" fill="#8fa8ee"/><circle cx="38" cy="48" r="7" fill="#6f86d0"/><circle cx="58" cy="70" r="5" fill="#6f86d0"/><circle cx="300" cy="140" r="19" fill="#d9a0d8"/><ellipse cx="300" cy="140" rx="34" ry="7" fill="none" stroke="#f6d3ee" stroke-width="2.5" transform="rotate(-15 300 140)"/>`+cloud(20,185,1.4)+cloud(75,192,1.1)+cloud(310,188,1.5)+`<path d="M180 170C120 130 240 100 180 35" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-dasharray="1 9"/><g transform="translate(180 ${150-g*110})"><path d="M-6 24Q0 46 6 24Z" fill="#ffb45e"/><path d="M-9 10L-19 26L-7 22ZM9 10L19 26L7 22Z" fill="#f28ca6"/><path d="M0 -28C16 -12 12 12 8 24H-8C-12 12 -16 -12 0 -28Z" fill="#f4f0ff"/><circle cy="-4" r="6" fill="#6f86d0"/></g>`;
-  const cx=45+g*245,cy=166-g*62;
-  const wave=(d,c,w)=>`<path d="${d}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round"/>`;
-  const flower=(x,y,c)=>`<path d="M${x} ${y}V190" stroke="#7fa06c" stroke-width="2"/>`+[0,72,144,216,288].map(a=>`<ellipse cx="${x}" cy="${y-5}" rx="3.5" ry="6" fill="${c}" transform="rotate(${a} ${x} ${y})"/>`).join('')+`<circle cx="${x}" cy="${y}" r="3" fill="#f4c64e"/>`;
-  $('plant').innerHTML='<rect width="360" height="190" fill="#2c3b73"/><circle cx="295" cy="38" r="31" fill="#8ea3dc" opacity=".6"/><circle cx="295" cy="38" r="22" fill="#fbe9a0"/>'+[30,80,140,195,235,345].map((x,i)=>`<circle cx="${x}" cy="${14+i*17%40}" r="2.5" fill="#fbe9a0"/>`).join('')+wave('M-20 90C60 20 140 40 120 75S80 70 100 60','#f4c3d5',20)+wave('M-10 112C80 60 150 110 230 75S330 90 380 70','#fbf1ee',30)+'<path d="M0 115Q90 85 180 120T360 100V190H0Z" fill="#c9bbe3"/><path d="M0 145Q90 115 190 148T360 135V190H0Z" fill="#f3c9d8"/><path d="M0 182C90 182 220 118 360 118V190H0Z" fill="#c8dcae"/>'+flower(22,176,'#fff')+flower(120,178,'#f2a8c4')+flower(215,172,'#fff')+flower(322,160,'#f2a8c4')+`<g transform="translate(${cx} ${cy})" fill="#27242e"><ellipse rx="14" ry="9"/><circle cx="11" cy="-10" r="8"/><path d="M5 -14L6 -23L11 -17ZM12 -17L18 -22L18 -13Z"/><path d="M-12 -2Q-24 -6 -19 -19" fill="none" stroke="#27242e" stroke-width="4" stroke-linecap="round"/><path d="M-8 6V15M8 6V15" stroke="#27242e" stroke-width="4"/></g>`;
+  const swirl=(x,y,r,c)=>[1,.72,.46].map((k,i)=>`<circle cx="${x}" cy="${y}" r="${r*k}" fill="none" stroke="${c}" stroke-width="${r/7}" stroke-linecap="round" stroke-dasharray="${r*k*1.6} ${r*k*.5}" transform="rotate(${i*70} ${x} ${y})"/>`).join('');
+  const lit=Math.round(g*6);
+  $('plant').innerHTML='<rect width="360" height="190" fill="#ee9db8"/>'+swirl(160,60,55,'#fbd3dc')+swirl(245,85,30,'#f8c0d0')+swirl(60,45,26,'#ffe08a')+`<circle cx="315" cy="${120-g*85}" r="17" fill="#ffd76a"/>`+swirl(315,120-g*85,32,'#ffe6a0')+'<path d="M0 140L60 100L110 130L190 90L260 135L310 110L360 130V190H0Z" fill="#8b6fae"/><path d="M0 150Q80 125 170 150T360 142V190H0Z" fill="#5f9c96"/>'+[25,80,135,190,245,300].map((x,i)=>{const y=150+i%2*8;return `<rect x="${x}" y="${y}" width="34" height="${190-y}" fill="#fbe0d6"/><path d="M${x-4} ${y}L${x+17} ${y-16}L${x+38} ${y}Z" fill="#cf6470"/><rect x="${x+12}" y="${y+8}" width="10" height="11" rx="4" fill="${i<lit?'#ffc933':'#8d6f82'}"/>`}).join('')+'<g fill="#3f6b5a"><ellipse cx="12" cy="160" rx="7" ry="28"/><ellipse cx="348" cy="162" rx="8" ry="30"/></g>';
   const active=Object.values(d.days).filter(x=>x.done.length);let streak=0;const c=new Date(now);
   const k=t=>[t.getFullYear(),t.getMonth()+1,t.getDate()].map(v=>String(v).padStart(2,'0')).join('-');
   if(!d.days[today].done.length)c.setDate(c.getDate()-1);
@@ -110,9 +109,9 @@ function draw(){
   $('page').replaceChildren(...parts);plant();
 }
 const h=now.getHours();
-$('hi').textContent=`Good ${h<12?'morning':h<17?'afternoon':'evening'}, sweet Jojo`;
+$('hi').textContent=`Good ${h<12?'morning':h<17?'afternoon':'evening'}, lovely Rahel`;
 $('date').textContent=now.toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
-$('word').value=d.word||'Bloom';$('word').oninput=e=>{d.word=e.target.value;save()};
+$('word').value=d.word||'Shine';$('word').oninput=e=>{d.word=e.target.value;save()};
 const bk=el('section',{},el('h2',{textContent:'Backup'}),el('p',{textContent:'Save a copy once a week.'}));
 const pick=el('input',{type:'file',accept:'.json',hidden:true,onchange:async e=>{try{const n=JSON.parse(await e.target.files[0].text());if(!n.days||!n.todos)throw 0;localStorage.setItem(KEY,JSON.stringify(n));location.reload()}catch(x){bk.append(el('p',{textContent:'That file could not be restored.'}))}}});
 bk.append(el('div',{className:'row'},el('button',{textContent:'Save backup',onclick:()=>{const a=el('a',{href:URL.createObjectURL(new Blob([JSON.stringify(d)],{type:'application/json'})),download:'planner-backup-'+today+'.json'});document.body.append(a);a.click();a.remove()}}),el('button',{textContent:'Restore backup',onclick:()=>pick.click()}),pick));
